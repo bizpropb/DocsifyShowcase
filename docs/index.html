@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Docsify Showcase</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="description" content="A sample Docsify documentation site">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+
+  <!-- Theme -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify-themeable@0/dist/css/theme-simple-dark.css">
+  <link rel="stylesheet" href="global.css">
+
+  <!-- KaTeX CSS -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css"/>
+</head>
+
+<body>
+  <!-- Docsify will render content here -->
+  <div id="app">Loading...</div>
+
+  <script>
+    window.$docsify = {
+      // Site name (appears in the sidebar header)
+      name: 'Docsify Showcase',
+
+      // Repository link (appears in the corner)
+      repo: '',
+
+      // Enable sidebar from _sidebar.md
+      loadSidebar: true,
+
+      // Sidebar levels to show (0 = show all)
+      subMaxLevel: 2,
+
+      // Enable search plugin
+      search: {
+        maxAge: 86400000, // Cache for 1 day
+        paths: 'auto',
+        placeholder: 'Type to search',
+        noData: 'No Results!',
+        depth: 4, // Search depth of headers
+      },
+
+      // Cover page (optional, disabled by default)
+      coverpage: false,
+
+      // Execute script on page (not recommended for user content)
+      executeScript: false,
+
+      // Auto scroll to top when route changes
+      auto2top: true,
+
+      // Homepage file (default is README.md)
+      homepage: 'home.md',
+
+      // Flexible alerts configuration
+      'flexible-alerts': {
+        style: 'flat',
+        note: {
+          label: "NOTE"
+        },
+        tip: {
+          label: "TIP"
+        },
+        warning: {
+          label: "WARNING"
+        },
+        danger: {
+          label: "DANGER"
+        }
+      }
+    }
+  </script>
+
+  <!-- Docsify core library from CDN -->
+  <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
+
+  <!-- Search plugin from CDN -->
+  <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
+
+  <!-- Emoji plugin (optional) -->
+  <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/emoji.min.js"></script>
+
+  <!-- Code highlighting - Prism (optional) -->
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-javascript.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-python.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-json.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-yaml.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-sql.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-css.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-markdown.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-ruby.min.js"></script>
+
+  <!-- Mermaid JS library -->
+  <script src="//cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+  </script>
+
+  <!-- Mermaid plugin for Docsify -->
+  <script src="//unpkg.com/docsify-mermaid@2.0.1/dist/docsify-mermaid.js"></script>
+
+  <!-- KaTeX for equations -->
+  <script src="//cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/marked-katex-extension@latest/dist/index.umd.js"></script>
+  <script>
+    // Simple math rendering with regex
+    window.$docsify = window.$docsify || {};
+    window.$docsify.plugins = window.$docsify.plugins || [];
+    window.$docsify.plugins.push(function(hook, vm) {
+      hook.beforeEach(function(content) {
+        // Render block math
+        content = content.replace(/\$\$([\s\S]+?)\$\$/g, function(match, tex) {
+          try {
+            return '<div class="katex-block">' + katex.renderToString(tex.trim(), { displayMode: true, throwOnError: false }) + '</div>';
+          } catch(e) {
+            return match;
+          }
+        });
+        // Render inline math
+        content = content.replace(/\$([^\$\n]+?)\$/g, function(match, tex) {
+          try {
+            return katex.renderToString(tex, { displayMode: false, throwOnError: false });
+          } catch(e) {
+            return match;
+          }
+        });
+        return content;
+      });
+    });
+  </script>
+
+  <!-- Tabs plugin -->
+  <script src="//cdn.jsdelivr.net/npm/docsify-tabs@1"></script>
+
+  <!-- Flexible alerts plugin -->
+  <script src="//cdn.jsdelivr.net/npm/docsify-plugin-flexible-alerts"></script>
+
+  <!-- Copy code button -->
+  <script src="//cdn.jsdelivr.net/npm/docsify-copy-code/dist/docsify-copy-code.min.js"></script>
+
+  <!-- Pagination -->
+  <script src="//cdn.jsdelivr.net/npm/docsify-pagination/dist/docsify-pagination.min.js"></script>
+
+  <!-- Zoom image plugin -->
+  <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/zoom-image.min.js"></script>
+
+  <!-- Progress bar plugin -->
+  <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/progress.min.js"></script>
+</body>
+</html>
